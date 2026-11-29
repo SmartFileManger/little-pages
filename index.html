@@ -211,6 +211,47 @@ footer{margin-top:0}.foot{align-items:flex-start}.footer-brand{max-width:280px}.
   }
   .links{top:100%;}
 }
+
+
+/* 2.7 mobile worksheet layout: match the book catalogue's tidy two-column cards */
+@media(max-width:700px){
+  #download-sheets{overflow:hidden}
+  #download-sheets > .wrap{width:min(100% - 28px, 1120px);margin-inline:auto}
+  .sheet-layout{width:100%;min-width:0;grid-template-columns:minmax(0,1fr);gap:16px}
+  .sheet-sidebar{width:100%;min-width:0;box-sizing:border-box;padding:15px;border-radius:17px}
+  .sheet-level-list{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:3px 1px 9px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .sheet-level-btn{flex:0 0 auto;width:auto;min-height:40px;white-space:nowrap;padding:9px 12px}
+  .sheet-sidebar-note{margin-top:7px}
+  .sheet-main{width:100%;min-width:0}
+  .sheet-toolbar{width:100%;grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:14px}
+  .sheet-toolbar .search,.sheet-toolbar .filter{box-sizing:border-box;width:100%;min-width:0;height:46px}
+  .sheet-reset{width:100%;min-width:0;justify-self:stretch}
+  .sheet-count{margin:0 0 13px}
+  .sheet-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sheet-card{display:flex;flex-direction:column;min-width:0;width:100%;height:100%;box-sizing:border-box;border-radius:16px}
+  .sheet-art{width:100%;height:112px;min-height:112px;flex:0 0 112px;font-size:48px}
+  .sheet-card-content{width:100%;min-width:0;box-sizing:border-box;padding:11px;gap:0}
+  .sheet-category{font-size:9px;padding:4px 8px;margin-bottom:8px}
+  .sheet-card h3{font-size:14px;line-height:1.3;overflow-wrap:anywhere;margin-bottom:6px}
+  .sheet-card p{font-size:11px;line-height:1.45;min-height:0;margin-bottom:12px}
+  .sheet-actions{width:100%;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:auto}
+  .sheet-action{box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:10px 8px;font-size:12px;gap:6px;white-space:normal}
+  .sheet-action .action-icon{flex:0 0 20px;width:20px;height:20px;font-size:18px}
+  .sheet-action .action-label{overflow:visible;text-overflow:clip;white-space:normal;text-align:center;font-size:12px}
+}
+@media(max-width:380px){
+  #download-sheets > .wrap{width:calc(100% - 22px)}
+  .sheet-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sheet-card{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:stretch}
+  .sheet-art{height:auto;min-height:100%;flex:initial;font-size:37px}
+  .sheet-card-content{padding:11px}
+  .sheet-card h3{font-size:14px}
+  .sheet-card p{font-size:12px}
+  .sheet-actions{grid-template-columns:minmax(0,1fr);gap:7px}
+  .sheet-action{min-height:44px;font-size:13px}
+  .sheet-action .action-label{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -302,11 +343,11 @@ footer{margin-top:0}.foot{align-items:flex-start}.footer-brand{max-width:280px}.
     <p class="sheet-count" id="sheetCount" aria-live="polite">Loading worksheets…</p>
 
     <div class="sheet-grid" id="sheetGrid">
-      <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1"><div class="sheet-art" aria-hidden="true">🔤</div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Alphabet Worksheets</h3><p>Learn and practise letters from A to Z with fun activities.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/alphabet-worksheets.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download</span></a><a class="sheet-action print-btn" href="sheets/alphabet-worksheets.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
+      <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1"><div class="sheet-art" aria-hidden="true">🔤</div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Alphabet Worksheets</h3><p>Learn and practise letters from A to Z with fun activities.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/alphabet-worksheets.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/alphabet-worksheets.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
 
-      <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1,Class 2"><div class="sheet-art" aria-hidden="true">🔢</div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Number Practice</h3><p>Build number skills with counting, number recognition and tracing.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/number-practice.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download</span></a><a class="sheet-action print-btn" href="sheets/number-practice.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
+      <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1,Class 2"><div class="sheet-art" aria-hidden="true">🔢</div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Number Practice</h3><p>Build number skills with counting, number recognition and tracing.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/number-practice.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/number-practice.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
 
-      <article class="sheet-card" data-category="Colouring" data-level="Preschool,Nursery,LKG,UKG"><div class="sheet-art" aria-hidden="true">🐼</div><div class="sheet-card-content"><span class="sheet-category">Colouring</span><h3>Animal Coloring</h3><p>Bring friendly animal pictures to life with colour.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/animal-coloring.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download</span></a><a class="sheet-action print-btn" href="sheets/animal-coloring.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
+      <article class="sheet-card" data-category="Colouring" data-level="Preschool,Nursery,LKG,UKG"><div class="sheet-art" aria-hidden="true">🐼</div><div class="sheet-card-content"><span class="sheet-category">Colouring</span><h3>Animal Coloring</h3><p>Bring friendly animal pictures to life with colour.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/animal-coloring.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/animal-coloring.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
 
       <article class="sheet-card" data-category="Activity" data-level="Preschool,Nursery,LKG,UKG"><div class="sheet-art" aria-hidden="true">🧩</div><div class="sheet-card-content"><span class="sheet-category">Activity</span><h3>Fun Activities</h3><p>Enjoy playful puzzles, games and brain-teasing activities.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/fun-activities.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/fun-activities.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
 
