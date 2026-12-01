@@ -1,44 +1,48 @@
-LITTLE PAGES 2.1 — UPDATE PACKAGE
+LITTLE PAGES 3.0 — SEO UPGRADE
 
 WHAT'S INCLUDED
-- index.html: updated single-page Little Pages website.
+- index.html: updated homepage SEO metadata, canonical domain, homepage structured data and crawlable internal links.
+- free-worksheets-for-kids.html: all worksheet collections.
+- preschool-worksheets.html, nursery-worksheets.html, lkg-worksheets.html, ukg-worksheets.html.
+- class-1-worksheets.html and class-2-worksheets.html.
+- free-colouring-pages.html and kids-activity-books.html.
+- sitemap.xml and robots.txt.
+- privacy.html and terms.html updated to reference littlepageslearning.com and link to each other.
 
 PRESERVED
-- Supabase project URL and public publishable key already present in your 2.0 source.
-- Existing email OTP login flow.
-- Existing book catalogue, demo cart, and PDF path conventions.
-- Existing worksheet cards and sheets/ paths.
-- Existing pdfs/ paths.
-- GitHub Pages-compatible static hosting.
+- Little Pages pink, black/plum and cream visual identity.
+- Existing homepage book catalogue, demo cart and Supabase email OTP login code.
+- Existing worksheet card names, PDF paths under sheets/, and book PDF paths under pdfs/.
+- Existing responsive header, mobile worksheet card layout, class sidebar, aligned filters and download/print buttons.
 
-IMPROVEMENTS
-- Added canonical URL and search-friendly page metadata.
-- Added live book count and improved book search matching.
-- Made worksheet empty state use the hidden attribute so it cannot appear alongside results.
-- Added a clear-filters control and accessible live result count.
-- Improved footer navigation and added digital-product information.
-- Improved mobile layout for worksheet filters.
-- Added dynamic copyright year.
+IMPORTANT CONTENT LIMITATION
+The current source worksheet catalogue tags resources through Class 2 only. Therefore this SEO package creates class landing pages through Class 2; it does NOT create empty or misleading Class 3, 4 or 5 resource pages. Add genuine Class 3–5 worksheets first, then create and index those pages.
 
-HOW TO PUBLISH
-1. Download and extract this ZIP.
-2. Open your GitHub repository: smartfilemanger/little-pages.
-3. Replace the repository-root index.html with this package's index.html.
-4. Also upload privacy.html and terms.html to the same repository root as index.html.
-5. Do NOT delete or rename the existing pdfs/ or sheets/ folders.
-6. Commit the changes to the branch/folder used by GitHub Pages.
-7. Wait for GitHub Pages to deploy, then hard-refresh the website (Ctrl+F5).
+PUBLISHING
+1. Extract this ZIP.
+2. Upload/replace the files in the SAME GitHub Pages publishing root: index.html, all included .html pages, sitemap.xml and robots.txt.
+3. Do not delete or rename your existing pdfs/ or sheets/ folders.
+4. Keep any other assets/config files currently required by the repository.
+5. Commit and wait for GitHub Pages to deploy.
+6. Test the homepage, each new landing page, Privacy and Terms, and several PDF links on desktop and mobile.
 
-IMPORTANT
-- This package does not include your PDF files. Keep your existing pdfs/ and sheets/ folders in the repository.
-- The cart remains a demo. No payment processing or secure paid-file delivery has been added.
-- Confirm all paid-book files and prices before accepting orders.
-- The Supabase key in a static website must be a publishable/anon key only; never use a service_role or secret key.
-- No live deployment was performed from this package.
+DOMAIN / CANONICAL
+All canonical URLs and sitemap entries use https://littlepageslearning.com/. This assumes the custom domain is already connected to this GitHub Pages repository and HTTPS is working. If DNS or HTTPS is not ready, complete that setup before asking Google to index the new URLs.
 
-SEPARATE LEGAL PAGES (2.3)
-- Privacy Policy now opens at privacy.html.
-- Terms & Conditions now opens at terms.html.
-- Both pages include a Back to Home link.
-- The homepage footer links point to these separate pages.
-- Replace [ADD YOUR SUPPORT EMAIL BEFORE PUBLISHING] in both pages with a monitored support email before publishing.
+GOOGLE SEARCH CONSOLE
+1. Verify the Domain property littlepageslearning.com using the DNS TXT record in Hostinger.
+2. Submit https://littlepageslearning.com/sitemap.xml.
+3. Use URL Inspection for the homepage and important landing pages; request indexing after the files are live.
+4. Monitor Page indexing, impressions, clicks and search queries. Indexing and rankings are not guaranteed or immediate.
+
+BEFORE PUBLISHING
+- privacy.html and terms.html still contain [ADD YOUR SUPPORT EMAIL BEFORE PUBLISHING]. Replace it with an email you monitor.
+- Terms still need the operator's legal name, business address and suitable dispute/grievance details before paid sales. These are starter templates, not legal advice.
+- The cart remains a demo; payment processing and secure paid-file delivery are not implemented.
+- Check that every linked PDF exists in the repository. The original source references these paths, but this package does not include PDF assets.
+- Do not add Class 3–5 pages until genuine matching resources are available.
+
+SEO NOTES
+- Structured data is limited to the website/organisation and collection-page identity. No fake product prices, ratings, reviews, curriculum affiliations or contact details were added.
+- The worksheet pages contain useful unique guidance and links to the actual worksheet paths rather than keyword-only placeholder pages.
+- Keep content accurate and expand it when new worksheets/books are added. SEO does not guarantee a specific Google ranking.

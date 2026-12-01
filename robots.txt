@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smartfilemanger.github.io/little-pages/sitemap.xml
+Sitemap: https://littlepageslearning.com/sitemap.xml
