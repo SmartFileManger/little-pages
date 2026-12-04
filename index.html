@@ -103,25 +103,144 @@ footer{background:#393346;color:#fff;padding:38px 0;margin-top:25px}.foot{displa
 
 
 
-/* Remove yellow borders and highlights from worksheet cards */
 
-.sheet-card,
-.sheet-card:hover,
-.sheet-art,
-.sheet-art:hover,
-.sheet-art img {
+/* =====================================
+   LITTLE PAGES - WORKSHEET CARDS
+===================================== */
+
+.sheet-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
+    background: #fff;
+    border-radius: 14px;
 }
 
-/* Remove focus highlight */
-.sheet-card a:focus,
-.sheet-card a:focus-visible,
-.sheet-art:focus {
+/* Worksheet preview container */
+
+.sheet-art {
+    width: 100%;
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+    padding: 6px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Actual PNG preview */
+
+.sheet-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    padding: 0;
+    margin: 0;
+}
+
+/* Card content */
+
+.sheet-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px;
+}
+
+/* Category label */
+
+.sheet-category {
+    display: inline-block;
+    margin-bottom: 6px;
+}
+
+/* Worksheet title */
+
+.sheet-card-content h3 {
+    margin: 4px 0 8px;
+}
+
+/* Description */
+
+.sheet-card-content p {
+    margin: 0 0 14px;
+}
+
+/* Action buttons */
+
+.sheet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    width: 100%;
+}
+
+.sheet-action {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* Remove yellow borders and highlights */
+
+.sheet-card:hover,
+.sheet-card:focus,
+.sheet-card:focus-within,
+.sheet-art:hover,
+.sheet-art:focus,
+.sheet-art img:hover {
+    border-color: transparent !important;
     outline: none !important;
     box-shadow: none !important;
 }
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .sheet-art {
+        height: 130px;
+        min-height: 130px;
+        max-height: 130px;
+    }
+
+    .sheet-card-content {
+        padding: 10px;
+    }
+
+    .sheet-actions {
+        gap: 6px;
+    }
+
+    .sheet-action {
+        font-size: 12px;
+    }
+}
+
 
 
 
