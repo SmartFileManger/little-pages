@@ -104,124 +104,39 @@ footer{background:#393346;color:#fff;padding:38px 0;margin-top:25px}.foot{displa
 
 
 
-/* ==================================
-   LITTLE PAGES - WORKSHEET PREVIEWS
-================================== */
 
-/* Worksheet card */
-.sheet-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 14px;
-}
+/* REMOVE YELLOW BORDER - WORKSHEET SECTION */
 
-/* Preview image container */
-.sheet-art {
-    width: 100%;
-    height: 155px;
-    min-height: 155px;
-    max-height: 155px;
-    padding: 8px;
-    box-sizing: border-box;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #fff;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-/* All worksheet PNG images */
+.sheet-card,
+.sheet-card::before,
+.sheet-card::after,
+.sheet-card:hover,
+.sheet-card:focus,
+.sheet-card:focus-within,
+.sheet-art,
+.sheet-art::before,
+.sheet-art::after,
+.sheet-art:hover,
 .sheet-art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
 
-    border: none !important;
+/* Remove highlighted focus ring from links */
+.sheet-card a,
+.sheet-card a:hover,
+.sheet-card a:focus,
+.sheet-card a:focus-visible {
     outline: none !important;
     box-shadow: none !important;
-    padding: 0;
-    margin: 0;
-
-    transition: transform 0.25s ease;
 }
 
-/* Subtle hover effect */
-.sheet-card:hover .sheet-art img {
-    transform: scale(1.02);
+/* Keep normal card appearance */
+.sheet-card {
+    background: #fff !important;
 }
 
-/* Card content */
-.sheet-card-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 14px;
-}
-
-/* Align action buttons */
-.sheet-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
-    width: 100%;
-}
-
-.sheet-action {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .sheet-art {
-        height: 130px;
-        min-height: 130px;
-        max-height: 130px;
-    }
-
-    .sheet-card-content {
-        padding: 10px;
-    }
-
-    .sheet-actions {
-        gap: 6px;
-    }
-}
-
-
-/* Mobile adjustments */
-
-@media (max-width: 600px) {
-    .sheet-art {
-        height: 130px;
-        min-height: 130px;
-        max-height: 130px;
-    }
-
-    .sheet-card-content {
-        padding: 10px;
-    }
-
-    .sheet-actions {
-        gap: 6px;
-    }
-
-    .sheet-action {
-        font-size: 12px;
-    }
-}
 
 
 
