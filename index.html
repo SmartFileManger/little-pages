@@ -102,59 +102,27 @@ footer{background:#393346;color:#fff;padding:38px 0;margin-top:25px}.foot{displa
 
 
 
-/* Little Pages - Compact worksheet cards */
 
-.sheet-card {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    min-height: 0;
-}
+/* Remove yellow borders and highlights from worksheet cards */
 
-.sheet-art {
-    width: 100%;
-    height: 150px;
-    min-height: 150px;
-    max-height: 150px;
-    padding: 6px;
-    box-sizing: border-box;
-    background: #fff;
-    overflow: hidden;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.sheet-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
-}
-
-.sheet-card-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.sheet-actions {
-    margin-top: auto;
-}
-
-.sheet-art {
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-}
-
+.sheet-card,
+.sheet-card:hover,
+.sheet-art,
+.sheet-art:hover,
 .sheet-art img {
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
 }
+
+/* Remove focus highlight */
+.sheet-card a:focus,
+.sheet-card a:focus-visible,
+.sheet-art:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 
 
 /* Little Pages 2.0 visual and accessibility upgrades */
