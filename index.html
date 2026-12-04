@@ -107,149 +107,158 @@ footer{background:#393346;color:#fff;padding:38px 0;margin-top:25px}.foot{displa
 
 
 /* =====================================
-   LITTLE PAGES - FINAL PREVIEW DESIGN
+   LITTLE PAGES - COMPACT WORKSHEET CARDS
 ===================================== */
 
-/* All worksheet cards */
-#download-sheets .sheet-card {
-    background: #fff !important;
-    border: 1px solid #eee8e8 !important;
-    border-radius: 16px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
-    overflow: hidden;
-    transform: none;
+#download-sheets .sheet-grid {
+    gap: 16px;
 }
 
-/* Remove yellow background from every preview */
-#download-sheets .sheet-card .sheet-art,
-#download-sheets .sheet-card:nth-child(4n+1) .sheet-art,
-#download-sheets .sheet-card:nth-child(4n+2) .sheet-art,
-#download-sheets .sheet-card:nth-child(4n+3) .sheet-art,
-#download-sheets .sheet-card:nth-child(4n+4) .sheet-art {
+/* Main card */
+#download-sheets .sheet-card {
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #eee8e8;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .2s;
+}
+
+#download-sheets .sheet-card:hover {
+    transform: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+}
+
+/* Worksheet preview */
+#download-sheets .sheet-card .sheet-art {
     width: 100%;
-    height: 155px;
-    min-height: 155px;
-    max-height: 155px;
-    background: #fff !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
+    height: 145px;
+    min-height: 145px;
+    max-height: 145px;
     padding: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #fff !important;
     overflow: hidden;
-    box-sizing: border-box;
 }
 
-/* Actual preview images */
+/* Actual worksheet image */
 #download-sheets .sheet-art img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
     object-position: center;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
 }
 
-/* Card content */
+/* Card information */
 #download-sheets .sheet-card-content {
-    padding: 15px;
+    flex: 1;
+    padding: 11px 13px 13px;
     display: flex;
     flex-direction: column;
+}
+
+/* Category */
+#download-sheets .sheet-category {
+    margin-bottom: 5px;
+    padding: 4px 9px;
+    font-size: 10px;
+}
+
+/* Title */
+#download-sheets .sheet-card h3 {
+    font-size: 15px;
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+/* Description */
+#download-sheets .sheet-card p {
+    font-size: 12px;
+    line-height: 1.4;
+    min-height: 0;
+    margin: 0 0 11px;
     flex: 1;
 }
 
-/* Remove yellow hover effect */
-#download-sheets .sheet-card:hover {
-    border-color: #eee8e8 !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
-    transform: none;
+/* Download and print buttons */
+#download-sheets .sheet-actions {
+    gap: 8px;
 }
 
-/* Mobile preview */
+#download-sheets .sheet-action {
+    min-height: 37px;
+    padding: 7px 8px;
+    font-size: 11px;
+}
+
+/* Mobile layout */
 @media(max-width:600px) {
+
+    #download-sheets .sheet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
     #download-sheets .sheet-card {
-        display: grid;
-        grid-template-columns: 110px minmax(0,1fr);
+        display: flex;
+        flex-direction: column;
     }
 
     #download-sheets .sheet-card .sheet-art {
-        height: 100%;
-        min-height: 145px;
-        max-height: none;
-        background: #fff !important;
-    }
-
-    #download-sheets .sheet-card-content {
-        padding: 12px;
-    }
-}
-
-
-/* Compact worksheet tiles */
-
-#download-sheets .sheet-card {
-    min-height: 0;
-    height: auto;
-}
-
-/* Preview area */
-#download-sheets .sheet-art {
-    height: 125px !important;
-    min-height: 125px !important;
-    max-height: 125px !important;
-    padding: 5px;
-    background: #fff !important;
-}
-
-/* Preview image */
-#download-sheets .sheet-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-/* Reduce content spacing */
-#download-sheets .sheet-card-content {
-    padding: 12px;
-}
-
-#download-sheets .sheet-category {
-    margin-bottom: 6px;
-}
-
-#download-sheets .sheet-card h3 {
-    margin-bottom: 5px;
-}
-
-#download-sheets .sheet-card p {
-    min-height: 0;
-    margin-bottom: 10px;
-}
-
-/* Compact buttons */
-#download-sheets .sheet-action {
-    min-height: 38px;
-    padding: 8px 6px;
-}
-
-/* Mobile */
-@media(max-width:600px) {
-    #download-sheets .sheet-card {
-        grid-template-columns: 90px minmax(0,1fr);
-    }
-
-    #download-sheets .sheet-art {
-        height: 100% !important;
-        min-height: 110px !important;
-        max-height: none !important;
+        height: 135px;
+        min-height: 135px;
+        max-height: 135px;
+        padding: 7px;
     }
 
     #download-sheets .sheet-card-content {
         padding: 10px;
+    }
+
+    #download-sheets .sheet-card h3 {
+        font-size: 14px;
+    }
+
+    #download-sheets .sheet-card p {
+        font-size: 11px;
+    }
+
+    #download-sheets .sheet-actions {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    #download-sheets .sheet-action {
+        min-height: 36px;
+        padding: 7px 4px;
+        font-size: 10px;
+    }
+}
+
+/* Very small screens */
+@media(max-width:360px) {
+    #download-sheets .sheet-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #download-sheets .sheet-card {
+        display: grid;
+        grid-template-columns: 115px minmax(0,1fr);
+    }
+
+    #download-sheets .sheet-card .sheet-art {
+        height: 100%;
+        min-height: 130px;
+        max-height: none;
     }
 }
 
