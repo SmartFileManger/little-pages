@@ -105,36 +105,87 @@ footer{background:#393346;color:#fff;padding:38px 0;margin-top:25px}.foot{displa
 
 
 
-/* REMOVE YELLOW BORDER - WORKSHEET SECTION */
 
-.sheet-card,
-.sheet-card::before,
-.sheet-card::after,
-.sheet-card:hover,
-.sheet-card:focus,
-.sheet-card:focus-within,
-.sheet-art,
-.sheet-art::before,
-.sheet-art::after,
-.sheet-art:hover,
-.sheet-art img {
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
+/* =====================================
+   LITTLE PAGES - FINAL PREVIEW DESIGN
+===================================== */
+
+/* All worksheet cards */
+#download-sheets .sheet-card {
+    background: #fff !important;
+    border: 1px solid #eee8e8 !important;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    overflow: hidden;
+    transform: none;
 }
 
-/* Remove highlighted focus ring from links */
-.sheet-card a,
-.sheet-card a:hover,
-.sheet-card a:focus,
-.sheet-card a:focus-visible {
+/* Remove yellow background from every preview */
+#download-sheets .sheet-card .sheet-art,
+#download-sheets .sheet-card:nth-child(4n+1) .sheet-art,
+#download-sheets .sheet-card:nth-child(4n+2) .sheet-art,
+#download-sheets .sheet-card:nth-child(4n+3) .sheet-art,
+#download-sheets .sheet-card:nth-child(4n+4) .sheet-art {
+    width: 100%;
+    height: 155px;
+    min-height: 155px;
+    max-height: 155px;
+    background: #fff !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Actual preview images */
+#download-sheets .sheet-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border: none !important;
     outline: none !important;
     box-shadow: none !important;
 }
 
-/* Keep normal card appearance */
-.sheet-card {
-    background: #fff !important;
+/* Card content */
+#download-sheets .sheet-card-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Remove yellow hover effect */
+#download-sheets .sheet-card:hover {
+    border-color: #eee8e8 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    transform: none;
+}
+
+/* Mobile preview */
+@media(max-width:600px) {
+    #download-sheets .sheet-card {
+        display: grid;
+        grid-template-columns: 110px minmax(0,1fr);
+    }
+
+    #download-sheets .sheet-card .sheet-art {
+        height: 100%;
+        min-height: 145px;
+        max-height: none;
+        background: #fff !important;
+    }
+
+    #download-sheets .sheet-card-content {
+        padding: 12px;
+    }
 }
 
 
