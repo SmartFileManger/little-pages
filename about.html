@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Little Pages Learning</title>
+
+<meta name="description" content="Discover Little Pages Learning, a place for free printable worksheets, colouring pages, activity books and creative learning resources for children.">
+
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://littlepageslearning.com/about.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<style>
+:root {
+    --ink: #353044;
+    --muted: #777184;
+    --rose: #d96f98;
+    --pink: #fce5ec;
+    --cream: #fffaf4;
+    --line: #eee8e8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.wrap {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--rose);
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.home-btn {
+    background: var(--ink);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 25px;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #fce5ec, #f8f0ff, #eaf6ed);
+    padding: 75px 0;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.12;
+    margin: 15px 0;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: var(--rose);
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: #6c6575;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* CONTENT */
+
+section {
+    padding: 60px 0;
+}
+
+.content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.content h2 {
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+.content p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 0 0 18px;
+}
+
+.story {
+    text-align: center;
+}
+
+.story p {
+    max-width: 800px;
+    margin: 0 auto 18px;
+}
+
+/* VALUES */
+
+.values {
+    background: #fff;
+}
+
+.values h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.value-card {
+    background: #fffaf6;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.value-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.value-card h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+}
+
+.value-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* WHAT WE OFFER */
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.offer {
+    padding: 20px;
+    border-radius: 16px;
+    background: #fce5ec;
+}
+
+.offer:nth-child(2) {
+    background: #eee8fb;
+}
+
+.offer:nth-child(3) {
+    background: #e5f3e9;
+}
+
+.offer:nth-child(4) {
+    background: #fff0cf;
+}
+
+.offer h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.offer p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* CLOSING */
+
+.closing {
+    text-align: center;
+    background: linear-gradient(120deg, #fce5ec, #f8f0ff);
+    border-radius: 24px;
+    padding: 40px 25px;
+}
+
+.closing h2 {
+    margin: 0 0 12px;
+}
+
+.closing p {
+    max-width: 600px;
+    margin: 0 auto 20px;
+}
+
+.cta {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 25px;
+    font-weight: 900;
+}
+
+/* FOOTER */
+
+footer {
+    background: #393346;
+    color: white;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+footer p {
+    color: #c9c3d0;
+    font-size: 12px;
+}
+
+.foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    section {
+        padding: 42px 0;
+    }
+
+    .nav {
+        min-height: 68px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .foot {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="wrap nav">
+        <a href="/" class="brand">
+            little<span>pages</span>
+            <small>BOOKS FOR BIG IMAGINATIONS</small>
+        </a>
+
+        <a href="/" class="home-btn">← Back to Home</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <div class="hero">
+        <div class="wrap">
+            <div class="eyebrow">Welcome to Little Pages</div>
+
+            <h1>
+                Little Pages,<br>
+                <span>Big Imaginations.</span>
+            </h1>
+
+            <p>
+                A little space for curious minds, creative hands
+                and wonderful learning adventures.
+                Discover fun worksheets, colouring pages and
+                printable activities designed to make learning enjoyable.
+            </p>
+        </div>
+    </div>
+
+    <!-- OUR STORY -->
+
+    <section>
+        <div class="wrap content story">
+
+            <h2>Our Story</h2>
+
+            <p>
+                Little Pages Learning was created with a simple idea:
+                learning can be fun, creative and full of imagination.
+            </p>
+
+            <p>
+                We believe that small learning activities can create
+                wonderful opportunities for children to explore,
+                practise new skills and express their creativity.
+            </p>
+
+            <p>
+                From first writing strokes and alphabet practice
+                to colouring adventures and fun activity sheets,
+                our aim is to make useful learning resources
+                easy to discover and enjoyable to use.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- OUR PURPOSE -->
+
+    <section class="values">
+        <div class="wrap">
+
+            <h2>What Makes Little Pages Special?</h2>
+
+            <div class="value-grid">
+
+                <div class="value-card">
+                    <div class="value-icon">📚</div>
+                    <h3>Learning Through Fun</h3>
+                    <p>
+                        Activities that encourage curiosity,
+                        creativity and everyday learning.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🎨</div>
+                    <h3>Creative Exploration</h3>
+                    <p>
+                        Colouring and drawing activities
+                        that give little imaginations room to grow.
+                    </p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">🏡</div>
+                    <h3>Easy to Use</h3>
+                    <p>
+                        Printable resources that families
+                        and educators can use at home or in class.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE OFFER -->
+
+    <section>
+        <div class="wrap content">
+
+            <h2>Explore Our Learning Resources</h2>
+
+            <p>
+                Find printable resources for different interests
+                and early learning stages.
+            </p>
+
+            <div class="offer-grid">
+
+                <div class="offer">
+                    <h3>Free Printable Worksheets</h3>
+                    <p>
+                        Alphabet, numbers, tracing,
+                        handwriting and early learning practice.
+                    </p>
+                </div>
+
+                <div class="offer">
+                    <h3>Colouring Pages</h3>
+                    <p>
+                        Fun printable pictures for
+                        creative colouring adventures.
+                    </p>
+                </div>
+
+                <div class="offer">
+                    <h3>Activity Books</h3>
+                    <p>
+                        Engaging activities to practise
+                        observation, thinking and creativity.
+                    </p>
+                </div>
+
+                <div class="offer">
+                    <h3>Storybooks</h3>
+                    <p>
+                        Enjoyable stories that encourage
+                        imagination and a love of reading.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+
+    <section>
+        <div class="wrap">
+            <div class="closing">
+
+                <h2>Let's Make Learning Fun!</h2>
+
+                <p>
+                    Every little page can begin a big adventure.
+                    Explore our printable resources and
+                    discover something wonderful today.
+                </p>
+
+                <a href="/#download-sheets" class="cta">
+                    Explore Free Worksheets →
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap foot">
+
+        <div>
+            <strong>littlepages</strong>
+            <p>Books for Big Imaginations.</p>
+            <p>© 2026 Little Pages Learning. All rights reserved.</p>
+        </div>
+
+        <div class="foot-links">
+            <a href="/">Home</a>
+            <a href="/about.html">About Us</a>
+            <a href="/privacy.html">Privacy Policy</a>
+            <a href="/terms.html">Terms & Conditions</a>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
