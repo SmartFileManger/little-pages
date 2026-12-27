@@ -1,9 +1,9 @@
 // Shared Little Pages book catalogue. Add new books here only.
 window.LITTLE_PAGES_BOOKS = [
-{id:1,title:"Cozy Little Moments",cat:"Colouring",desc:"Sweet everyday scenes to colour and enjoy.",price:149,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"paid",pdf:"pdfs/cozy-little-moments.pdf",featured:true},
-{id:2,title:"Cute Animal Friends",cat:"Colouring",desc:"Adorable animal friends for little artists.",price:0,emoji:"🐼",cover:"c2",tag:"FREE",access:"free",pdf:"pdfs/Animals.pdf",featured:true},
+{id:1,title:"Alphabet Fun A to Z",cat:"Learning",desc:"A sample alphabet learning book for preschool kids.",price:0,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"free",pdf:"pdfs/AtoZpreschool.pdf",featured:true},
+{id:2,title:"Counting from 1 to 10",cat:"Learning",desc:"A sample counting book for preschool kids.",price:0,emoji:"🐼",cover:"c2",tag:"FREE",access:"free",pdf:"pdfs/1to10preschool.pdf",featured:true},
 {id:3,title:"My First Activity Book",cat:"Activity",desc:"Puzzles, matching games and playful fun.",price:0,emoji:"🧩",cover:"c3",tag:"FREE",access:"free",pdf:"pdfs/my-first-activity-book.pdf",featured:true},
-{id:4,title:"Magical Garden Stories",cat:"Story",desc:"A gentle story filled with wonder.",price:0,emoji:"🦋",cover:"c4",tag:"FREE",access:"free",pdf:"pdfs/magical-garden-stories.pdf",featured:true},
+{id:4,title:"Cute Animal friends",cat:"Colouring",desc:"A colouring book of animals for kids.",price:0,emoji:"🦋",cover:"c4",tag:"FREE",access:"free",pdf:"pdfs/Animals.pdf",featured:true},
 {id:5,title:"ABC & 123 Practice",cat:"Learning",desc:"A cheerful introduction to letters and numbers.",price:119,emoji:"🔤",cover:"c5",tag:"",access:"paid",pdf:"pdfs/abc-123-practice.pdf",featured:true},
 {id:6,title:"Little Chef Colouring",cat:"Colouring",desc:"Cute kitchen scenes and tasty adventures.",price:139,emoji:"🍓",cover:"c6",tag:"",access:"paid",pdf:"pdfs/little-chef-colouring.pdf",featured:true},
 {id:7,title:"Doodle & Draw",cat:"Activity",desc:"Creative prompts for budding young artists.",price:0,emoji:"🎨",cover:"c7",tag:"FREE",access:"free",pdf:"pdfs/doodle-and-draw.pdf",featured:true},
