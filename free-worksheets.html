@@ -437,6 +437,11 @@ footer{margin-top:0}.foot{align-items:flex-start}.footer-brand{max-width:280px}.
 </div>
 </div>
 </section><footer class="library-footer"><div class="wrap">© <span id="copyrightYear">2026</span> Little Pages Learning · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Conditions</a></div></footer><script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
 const sheetSearch=document.getElementById('sheetSearch');
 const sheetCategory=document.getElementById('sheetCategory');
 const sheetLevel=document.getElementById('sheetLevel');
@@ -445,6 +450,60 @@ const noSheets=document.getElementById('noSheets');
 const sheetPagination=document.getElementById('sheetPagination');
 const PAGE_SIZE=24;
 let currentSheetPage=1;
+  async function loadWorksheetPreviews() {
+  document.querySelectorAll('#sheetGrid .sheet-card').forEach(async card => {
+    const pdfLink = card.querySelector('a[href$=".pdf"]');
+
+    if (!pdfLink) return;
+
+    const pdfUrl = pdfLink.getAttribute('href');
+    const preview = card.querySelector('.sheet-preview');
+
+    if (!preview || !pdfUrl) return;
+
+    if (preview.dataset.loaded === 'true') return;
+    preview.dataset.loaded = 'true';
+
+    try {
+      const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+      const page = await pdf.getPage(1);
+
+      const viewport = page.getViewport({ scale: 1 });
+      const width = preview.clientWidth || 250;
+      const height = preview.clientHeight || 200;
+
+      const scale = Math.min(
+        width / viewport.width,
+        height / viewport.height
+      );
+
+      const scaledViewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = scaledViewport.width * dpr;
+      canvas.height = scaledViewport.height * dpr;
+
+      canvas.style.width = scaledViewport.width + 'px';
+      canvas.style.height = scaledViewport.height + 'px';
+
+      preview.innerHTML = '';
+      preview.appendChild(canvas);
+
+      await page.render({
+        canvasContext: context,
+        viewport: scaledViewport,
+        transform: [dpr, 0, 0, dpr, 0, 0]
+      }).promise;
+
+    } catch (error) {
+      console.error('Worksheet preview error:', pdfUrl, error);
+      preview.dataset.loaded = 'false';
+      preview.textContent = 'Preview unavailable';
+    }
+  });
+}
 function getFilteredSheets(){
  const query=sheetSearch.value.trim().toLowerCase();
  const category=sheetCategory.value;
@@ -474,6 +533,7 @@ function renderSheets(){
  noSheets.hidden=total!==0;
  document.getElementById('sheetCount').textContent=total?`Showing ${first+1}–${Math.min(first+PAGE_SIZE,total)} of ${total} worksheets`:'No worksheets found';
  renderPagination(pages);
+  loadWorksheetPreviews();
 }
 function changeSheetPage(page){const pages=Math.ceil(getFilteredSheets().length/PAGE_SIZE);if(page<1||page>pages)return;currentSheetPage=page;renderSheets();document.getElementById('download-sheets').scrollIntoView({behavior:'smooth',block:'start'});}
 function updateSheetLevelButtons(){document.querySelectorAll('.sheet-level-btn').forEach(button=>{const active=button.dataset.levelChoice===sheetLevel.value;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});}
