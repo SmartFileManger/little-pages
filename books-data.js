@@ -1,6 +1,6 @@
 // Shared Little Pages book catalogue. Add new books here only.
 window.LITTLE_PAGES_BOOKS = [
-{id:1,title:"Cozy Little Moments",cat:"Colouring",desc:"Sweet everyday scenes to colour and enjoy.",price:0,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"free",pdf:"pdfs/cozy-little-moments.pdf",featured:true},
+{id:29,title:"Cozy Little Moments",cat:"Colouring",desc:"Sweet everyday scenes to colour and enjoy.",price:0,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"free",pdf:"pdfs/cozy-little-moments.pdf",featured:true},
 {id:2,title:"Cute Animal Friends",cat:"Colouring",desc:"Adorable animal friends for little artists.",price:0,emoji:"🐼",cover:"c2",tag:"FREE",access:"free",pdf:"pdfs/Animals.pdf",featured:true},
 {id:3,title:"My First Activity Book",cat:"Activity",desc:"Puzzles, matching games and playful fun.",price:0,emoji:"🧩",cover:"c3",tag:"FREE",access:"free",pdf:"pdfs/my-first-activity-book.pdf",featured:true},
 {id:4,title:"Magical Garden Stories",cat:"Story",desc:"A gentle story filled with wonder.",price:0,emoji:"🦋",cover:"c4",tag:"FREE",access:"free",pdf:"pdfs/magical-garden-stories.pdf",featured:true},
