@@ -398,7 +398,11 @@ footer{margin-top:0}.foot{align-items:flex-start}.footer-brand{max-width:280px}.
     <p class="sheet-count" id="sheetCount" aria-live="polite">Loading worksheets…</p>
 
     <div class="sheet-grid" id="sheetGrid">
-      <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1"><div class="sheet-art"><img src="preview/handwriting-tracing.png" alt="Printable worksheet preview" loading="lazy"></div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Trace Alphabet Worksheet-small</h3><p>Learn and practise letters from a to z with tracing activities.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/trace-small-alphabets-sheet.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/trace-small-alphabets-sheet.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
+      <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1"><div class="sheet-art">
+  <div class="sheet-preview" data-pdf="sheets/trace-small-alphabets-sheet.pdf">
+    <span>Loading preview...</span>
+  </div>
+</div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Trace Alphabet Worksheet-small</h3><p>Learn and practise letters from a to z with tracing activities.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/trace-small-alphabets-sheet.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/trace-small-alphabets-sheet.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
 
       <article class="sheet-card" data-category="Learning" data-level="Nursery,LKG,UKG,Class 1"><div class="sheet-art"><img src="preview/trace-capital-alphabets.png" alt="Printable worksheet preview" loading="lazy"></div><div class="sheet-card-content"><span class="sheet-category">Learning</span><h3>Trace Alphabet Worksheet-capital</h3><p>Learn and practise letters from A to Z with tracing activities.</p><div class="sheet-actions"><a class="sheet-action download-btn" href="sheets/trace-capital-alphabets.pdf" download><span class="action-icon" aria-hidden="true">⬇</span><span class="action-label">Download PDF</span></a><a class="sheet-action print-btn" href="sheets/trace-capital-alphabets.pdf" target="_blank" rel="noopener" title="Open PDF to print"><span class="action-icon" aria-hidden="true">🖨</span><span class="action-label">Print</span></a></div></div></article>
 
@@ -632,7 +636,57 @@ const sheetCategory = document.getElementById('sheetCategory');
 const sheetLevel = document.getElementById('sheetLevel');
 const sheetCards = document.querySelectorAll('#sheetGrid .sheet-card');
 const noSheets = document.getElementById('noSheets');
+async function loadWorksheetPreviews() {
+  document.querySelectorAll('#sheetGrid .sheet-preview[data-pdf]').forEach(async preview => {
 
+    if (preview.dataset.loaded === 'true') return;
+
+    const pdfUrl = preview.dataset.pdf;
+    if (!pdfUrl) return;
+
+    preview.dataset.loaded = 'true';
+
+    try {
+      const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+      const page = await pdf.getPage(1);
+
+      const baseViewport = page.getViewport({ scale: 1 });
+
+      const width = preview.clientWidth || 250;
+      const height = preview.clientHeight || 220;
+
+      const scale = Math.min(
+        width / baseViewport.width,
+        height / baseViewport.height
+      );
+
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = viewport.width * dpr;
+      canvas.height = viewport.height * dpr;
+
+      canvas.style.width = viewport.width + 'px';
+      canvas.style.height = viewport.height + 'px';
+
+      preview.innerHTML = '';
+      preview.appendChild(canvas);
+
+      await page.render({
+        canvasContext: context,
+        viewport: viewport,
+        transform: [dpr, 0, 0, dpr, 0, 0]
+      }).promise;
+
+    } catch (error) {
+      console.error('Worksheet preview error:', pdfUrl, error);
+      preview.dataset.loaded = 'false';
+      preview.textContent = 'Preview unavailable';
+    }
+  });
+}
 function renderSheets() {
   const query = sheetSearch.value.trim().toLowerCase();
   const category = sheetCategory.value;
@@ -655,6 +709,7 @@ function renderSheets() {
 
   noSheets.hidden = visibleCount !== 0;
   document.getElementById('sheetCount').textContent = `Showing ${visibleCount} of ${sheetCards.length} worksheets${level !== 'All' ? ` for ${level}` : ''}`;
+    loadWorksheetPreviews();
 }
 
 sheetSearch.addEventListener('input', renderSheets);
