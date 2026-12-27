@@ -527,6 +527,49 @@ if(supabaseClient){
 }
 const books=window.LITTLE_PAGES_BOOKS || [];
 let cart=[];
+  async function loadBookPreviews() {
+  document.querySelectorAll('.book-preview[data-pdf]').forEach(async container => {
+    const pdfUrl = container.dataset.pdf;
+
+    if (!pdfUrl || pdfUrl === "undefined") {
+      container.innerHTML = '<span>No preview available</span>';
+      return;
+    }
+
+    try {
+      const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+      const page = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1 });
+
+      const width = container.clientWidth || 250;
+      const height = container.clientHeight || 260;
+      const scale = Math.min(width / viewport.width, height / viewport.height);
+
+      const scaledViewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = scaledViewport.width * dpr;
+      canvas.height = scaledViewport.height * dpr;
+      canvas.style.width = scaledViewport.width + 'px';
+      canvas.style.height = scaledViewport.height + 'px';
+
+      container.innerHTML = '';
+      container.appendChild(canvas);
+
+      await page.render({
+        canvasContext: context,
+        viewport: scaledViewport,
+        transform: [dpr, 0, 0, dpr, 0, 0]
+      }).promise;
+
+    } catch (error) {
+      console.error('PDF preview error:', pdfUrl, error);
+      container.innerHTML = '<span>Preview unavailable</span>';
+    }
+  });
+}
 function render(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const f=document.getElementById('filter').value;
@@ -534,8 +577,10 @@ function render(){
  const list=featuredBooks.filter(b=>(f==='All'||b.cat===f)&&(b.title.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)));
  document.getElementById('bookCount').textContent=`Showing ${list.length} of ${featuredBooks.length} featured books`;
  document.getElementById('products').innerHTML=list.map(b=>`<article class="product"><div class="cover ${b.cover}"><span class="tag">${b.tag||b.cat.toUpperCase()}</span><div class="book-preview" data-pdf="${b.pdf}" style="width:100%;height:260px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;">
+ 
     <span>Loading preview...</span>
 </div></div><div class="info"><h3>${b.title}</h3><p>${b.desc}</p><div class="product-meta"><span>${b.cat}</span><span>${b.access==='free'?'Free printable':'Digital book'}</span><span>PDF</span></div><div class="price-row"><span class="price">${b.access==='sample'?'Demo only':(b.access==='free'?'Free':'₹'+b.price)}</span>${b.access==='sample'?'<button class="add" type="button" disabled style="opacity:.55;cursor:not-allowed">Sample</button>':`<button class="add" onclick="${b.access==='free'?'downloadFree('+b.id+')':'addCart('+b.id+')'}">${b.access==='free'?'⬇ Download':'＋ Add'}</button>`}</div><button class="preview-btn" style="margin-top:10px" onclick="preview(${b.id})">View details & preview</button></div></article>`).join('')||'<p class="no-sheets" style="display:block">No books match your search. Try another keyword or category.</p>';
+  loadBookPreviews();
 }
 function choose(c){document.getElementById('filter').value=c;setTimeout(render,0)}
 function addCart(id){const b=books.find(x=>x.id===id);cart.push(b);document.getElementById('cartCount').textContent=cart.length}
