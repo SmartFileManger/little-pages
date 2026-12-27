@@ -324,7 +324,12 @@ footer{margin-top:0}.foot{align-items:flex-start}.footer-brand{max-width:280px}.
 </main>
 <footer><div class="wrap foot"><div><a class="brand" href="index.html" style="color:#fff">little<span>pages</span></a><p>Books for big imaginations.</p></div><div class="footlinks"><a href="index.html">Home</a><a href="free-worksheets.html">Free worksheets</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div></footer>
 <div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><div id="modalBody"></div></div></div>
-<script src="books-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+  <script src="books-data.js"></script>
 <script>
 const BOOKS_PER_PAGE=16;
 const books=window.LITTLE_PAGES_BOOKS || [];
@@ -334,6 +339,53 @@ function getFilteredBooks(){
  const q=document.getElementById('search').value.trim().toLowerCase();
  const f=document.getElementById('filter').value;
  return books.filter(b=>(f==='All'||b.cat===f)&&(b.title.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)));
+}
+  async function loadBookPreviews() {
+    const previews = document.querySelectorAll('.book-preview[data-pdf]');
+
+    previews.forEach(async (container) => {
+        const pdfUrl = container.dataset.pdf;
+
+        if (!pdfUrl || pdfUrl === "undefined") {
+            container.innerHTML = '<span>No preview available</span>';
+            return;
+        }
+
+        try {
+            const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+            const page = await pdf.getPage(1);
+
+            const viewport = page.getViewport({ scale: 1 });
+            const scale = Math.min(
+                container.clientWidth / viewport.width,
+                container.clientHeight / viewport.height
+            );
+
+            const scaledViewport = page.getViewport({ scale });
+
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+
+            canvas.width = scaledViewport.width;
+            canvas.height = scaledViewport.height;
+
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.objectFit = 'contain';
+
+            container.innerHTML = '';
+            container.appendChild(canvas);
+
+            await page.render({
+                canvasContext: context,
+                viewport: scaledViewport
+            }).promise;
+
+        } catch (error) {
+            console.error('PDF preview error:', pdfUrl, error);
+            container.innerHTML = '<span>Preview unavailable</span>';
+        }
+    });
 }
 function render(){
  const list=getFilteredBooks();
@@ -347,6 +399,7 @@ function render(){
     <span>Loading preview...</span>
 </div></div><div class="info"><h3>${b.title}</h3><p>${b.desc}</p><div class="product-meta"><span>${b.cat}</span><span>${b.access==='free'?'Free printable':'Digital book'}</span><span>PDF</span></div><div class="price-row"><span class="price">${b.access==='sample'?'Demo only':(b.access==='free'?'Free':'₹'+b.price)}</span>${b.access==='sample'?'<button class="add" type="button" disabled style="opacity:.55;cursor:not-allowed">Sample</button>':`<button class="add" onclick="${b.access==='free'?'downloadFree('+b.id+')':'addCart('+b.id+')'}">${b.access==='free'?'⬇ Download':'＋ Add'}</button>`}</div><button class="preview-btn" style="margin-top:10px" onclick="preview(${b.id})">View details &amp; preview</button></div></article>`).join('')||'<p class="books-empty">No books match your search. Try another keyword or category.</p>';
  renderPagination(totalPages);
+  loadBookPreviews();
 }
 function renderPagination(totalPages){
  const nav=document.getElementById('pagination');
