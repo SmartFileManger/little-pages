@@ -1,6 +1,6 @@
 // Shared Little Pages book catalogue. Add new books here only.
 window.LITTLE_PAGES_BOOKS = [
-{id:1,title:"Alphabet Fun A to Z",cat:"Learning",desc:"A sample alphabet learning book for preschool kids.",price:0,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"free", preview:"preview/Alphabet tracing.png",pdf:"pdfs/AtoZpreschool.pdf",featured:true},
+{id:1,title:"Alphabet Fun A to Z",cat:"Learning",desc:"A sample alphabet learning book for preschool kids.",price:0,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"free",pdf:"pdfs/AtoZpreschool.pdf",featured:true},
 {id:2,title:"Counting from 1 to 10",cat:"Learning",desc:"A sample counting book for preschool kids.",price:0,emoji:"🐼",cover:"c2",tag:"FREE",access:"free",pdf:"pdfs/1to10preschool.pdf",featured:true},
 {id:3,title:"My First Activity Book",cat:"Activity",desc:"Puzzles, matching games and playful fun.",price:0,emoji:"🧩",cover:"c3",tag:"FREE",access:"free",pdf:"pdfs/my-first-activity-book.pdf",featured:true},
 {id:4,title:"Cute Animal friends",cat:"Colouring",desc:"A sample colouring book of animals.",price:0,emoji:"🦋",cover:"c4",tag:"FREE",access:"free",pdf:"pdfs/Animals.pdf",featured:true},
