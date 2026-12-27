@@ -27,5 +27,5 @@ window.LITTLE_PAGES_BOOKS = [
 {id:25,title:"Colours & Opposites",cat:"Learning",desc:"A sample early-learning book about colours and opposites.",price:0,emoji:"🌈",cover:"c3",tag:"SAMPLE",access:"sample",pdf:"",featured:false},
 {id:26,title:"Everyday Good Habits",cat:"Learning",desc:"A sample learning book about everyday routines.",price:0,emoji:"🪥",cover:"c4",tag:"SAMPLE",access:"sample",pdf:"",featured:false},
 {id:27,title:"Cozy Little Moments",cat:"Colouring",desc:"Sweet everyday scenes to colour and enjoy.",price:0,emoji:"🧁",cover:"c1",tag:"BESTSELLER",access:"free",pdf:"pdfs/cozy-little-moments.pdf",featured:true},
-{id:28,title:"Magical Garden Stories",cat:"Story",desc:"A gentle story filled with wonder.",price:0,emoji:"🦋",cover:"c4",tag:"FREE",access:"free",pdf:"pdfs/magical-garden-stories.pdf",featured:true},
+{id:28,title:"Magical Garden Stories",cat:"Story",desc:"A gentle story filled with wonder.",price:0,emoji:"🦋",cover:"c4",tag:"FREE",access:"free",pdf:"pdfs/magical-garden-stories.pdf",featured:true}
 ];
